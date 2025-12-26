@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>月鏡 Tsukikagami – Inner Shift Journey Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 日本的な静けさを出すためのカスタムフォント設定（例: Noto Serif JP） */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        .font-jp {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300; /* 細いウェイトを使用 */
+        }
+        .font-en {
+            font-family: 'Playfair Display', serif; /* モダンで詩的な英語フォント */
+            font-weight: 400;
+        }
+
+        /* 背景：夜明け前の群青 (Deep Indigo) */
+        .slide-bg {
+            background: #101525; /* 深い青 */
+            color: #E0E7FF; /* 淡いシルバーホワイト */
+        }
+
+        /* 月の光の抽象的なアニメーション */
+        @keyframes subtle-fade-in {
+            from { opacity: 0.1; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-content > * {
+            animation: subtle-fade-in 2s ease-out forwards;
+            opacity: 0;
+        }
+        .slide-content h1 { animation-delay: 0.5s; }
+        .slide-content p { animation-delay: 1.5s; }
+        .slide-content .concept-item { animation-delay: 2.5s; }
+
+        /* スライドコンテナ */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 4rem;
+            box-sizing: border-box;
+            transition: opacity 1s ease; /* スライド間のトランジション用 */
+        }
+    </style>
+</head>
+<body class="slide-bg overflow-hidden">
+
+    <section id="slide-1" class="slide slide-content text-center">
+        <p class="font-en text-4xl mb-6 text-indigo-300 tracking-widest">
+            Inner Shift Journey
+        </p>
+        <h1 class="font-jp text-8xl font-medium tracking-wider mb-2">
+            月鏡
+        </h1>
+        <p class="font-en text-5xl font-light text-white tracking-widest">
+            Tsukikagami
+        </p>
+    </section>
+
+    <section id="slide-2" class="slide slide-content hidden text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-jp text-5xl mb-12 border-b border-indigo-500 pb-4 inline-block">
+                静けさの源へ還る旅
+            </h2>
+
+            <div class="grid grid-cols-2 gap-12 font-jp text-left">
+                <div class="concept-item">
+                    <p class="font-en text-2xl font-bold text-indigo-300 mb-2">The Source / 月</p>
+                    <p class="text-xl leading-relaxed">
+                        源（みなもと）。<br>
+                        飾りのない、本来の**ピュアなあなた自身**。<br>
+                        内なる湖の奥底に、静かに満ちている光です。
+                    </p>
+                </div>
+                
+                <div class="concept-item">
+                    <p class="font-en text-2xl font-bold text-indigo-300 mb-2">The Reflection / 月の光</p>
+                    <p class="text-xl leading-relaxed">
+                        今のあなた。<br>
+                        体験や習慣で形づくられた**思考や感情のクセ**。<br>
+                        湖面のさざ波のように、揺らぎながら映る仮の姿です。
+                    </p>
+                </div>
+            </div>
+            
+            <p class="font-jp text-3xl mt-20 text-indigo-200 tracking-wide">
+                月の光をたどり、本来の姿へ還っていく静かな旅路
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // スライド切り替えのためのシンプルなJavaScript
+        const slides = ['slide-1', 'slide-2'];
+        let currentSlideIndex = 0;
+
+        function showSlide(index) {
+            slides.forEach((id, i) => {
+                const slide = document.getElementById(id);
+                slide.classList.add('hidden');
+                if (i === index) {
+                    slide.classList.remove('hidden');
+                }
+            });
+        }
+
+        // ページが読み込まれたら最初のスライドを表示
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(currentSlideIndex);
+        });
+
+        // クリックで次のスライドへ（または最初に戻る）
+        document.addEventListener('click', () => {
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            showSlide(currentSlideIndex);
+        });
+
+        // Note: 実際のプレゼンでは、より高度なライブラリ（Reveal.jsなど）を使います。
+    </script>
+</body>
+</html>

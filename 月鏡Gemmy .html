@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>月鏡 Tsukikagami – Inner Shift Journey Prototype (Final Layout)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 日本的な静けさを出すためのカスタムフォント設定（例: Noto Serif JP） */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        /* フォント定義 */
+        .font-jp {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300; /* 細いウェイトを使用 */
+        }
+        .font-en {
+            font-family: 'Playfair Display', serif; /* モダンで詩的な英語フォント */
+            font-weight: 400;
+        }
+
+        /* 背景色（静謐なブルーに調整） */
+        .slide-bg {
+            background: #14213d; /* 深く静かな青 */
+            color: #E0E7FF; /* 淡いシルバーホワイト */
+        }
+
+        /* アニメーション：緩やかなフェードインと静かな動き */
+        @keyframes subtle-fade-in {
+            from { opacity: 0.1; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-content > * {
+            animation: subtle-fade-in 2s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* スライドコンテナ */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: none; /* 初期は非表示 */
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 4rem;
+            box-sizing: border-box;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .slide.active {
+            display: flex;
+        }
+
+        /* 各スライドのアニメーションディレイ調整 */
+        #slide-1 > * { animation-delay: 0.5s; }
+        #slide-2 > *:nth-child(1) { animation-delay: 0.5s; }
+        #slide-2 .concept-item:nth-child(1) { animation-delay: 1.5s; }
+        #slide-2 .concept-item:nth-child(2) { animation-delay: 2.0s; }
+        #slide-2 .mt-20 { animation-delay: 2.8s; }
+        
+        /* 図解の要素（アニメーションを区別するため） */
+        .diagram-element { animation: subtle-fade-in 1.5s ease-out forwards; opacity: 0; }
+        
+    </style>
+</head>
+<body class="slide-bg overflow-hidden">
+
+    <section id="slide-1" class="slide slide-content text-center active">
+        <h1 class="font-jp text-8xl font-medium tracking-wider mb-2" style="color: #c9d6ff;">
+            月鏡
+        </h1>
+        <p class="font-en text-5xl font-light text-white tracking-widest mb-10">
+            TSUKIKAGAMI
+        </p>
+        <p class="font-en text-3xl text-indigo-300 tracking-widest border-t border-indigo-500 pt-5">
+            — INNER SHIFT JOURNEY
+        </p>
+    </section>
+
+    <section id="slide-2" class="slide slide-content hidden text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-jp text-5xl mb-12 text-indigo-100 border-b border-indigo-500 pb-4 inline-block">
+                静けさの源へ還る旅
+            </h2>
+
+            <div class="grid grid-cols-2 gap-12 font-jp text-left">
+                <div class="concept-item">
+                    <p class="font-en text-2xl font-bold text-indigo-300 mb-2">The Source / 月</p>
+                    <p class="text-xl leading-relaxed">
+                        源（みなもと）。<br>
+                        飾りのない、本来の**ピュアなあなた自身**。
+                    </p>
+                </div>
+                
+                <div class="concept-item">
+                    <p class="font-en text-2xl font-bold text-indigo-300 mb-2">The Reflection / 月の光</p>
+                    <p class="text-xl leading-relaxed">
+                        今のあなた。<br>
+                        体験で形づくられた**思考や感情のクセ**。
+                    </p>
+                </div>
+            </div>
+            
+            <p class="font-jp text-3xl mt-20 text-indigo-200 tracking-wide">
+                月の光をたどり、本来の姿へ還っていく静かな旅路
+            </p>
+        </div>
+    </section>
+    
+    <section id="slide-3" class="slide text-center hidden">
+        <h2 class="font-jp text-5xl mb-16 text-indigo-100 border-b border-indigo-500 pb-4 inline-block diagram-element" style="animation-delay: 0.5s;">
+            なぜ、私たちは変われないのか？
+        </h2>
+        
+        <div class="flex items-center justify-center space-x-20 max-w-5xl">
+            <div class="diagram-element" style="animation-delay: 1.0s;">
+                <div class="w-32 h-32 rounded-full bg-white opacity-80 shadow-lg mb-4 flex items-center justify-center">
+                    <p class="font-jp text-lg text-gray-900 font-bold">源</p>
+                </div>
+                <p class="font-jp text-xl text-indigo-300">本来のあなた</p>
+            </div>
+            
+            <div class="diagram-element" style="animation-delay: 1.5s;">
+                <svg class="w-40 h-10" viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 25H195" stroke="#37477b" stroke-width="2" stroke-dasharray="8 4"/> 
+                    <path d="M190 20L195 25L190 30" stroke="#37477b" stroke-width="2"/>
+                </svg>
+            </div>
+            
+            <div class="diagram-element" style="animation-delay: 2.0s;">
+                <div class="relative w-40 h-40 flex flex-col items-center justify-center">
+                    <div class="absolute inset-0 rounded-xl bg-gray-900 opacity-40 border-4 border-indigo-400 transform rotate-3 scale-105 z-10 flex items-center justify-center">
+                        <p class="font-jp text-base text-white opacity-70 leading-relaxed text-center p-2">心癖（フィルター）</p>
+                    </div>
+                    <div class="w-32 h-32 rounded-full bg-blue-200 opacity-80 shadow-2xl relative z-0 flex items-center justify-center">
+                         <p class="font-jp text-lg text-gray-900 font-bold">光</p>
+                    </div>
+                </div>
+                <p class="font-jp text-xl text-indigo-300 mt-4">湖面に映る今のあなた</p>
+            </div>
+        </div>
+
+        <p class="font-jp text-3xl text-indigo-200 mt-16 diagram-element" style="animation-delay: 3.0s;">
+            「心癖（フィルター）」という薄い曇りが、光の道すじを見えにくくしているだけ…
+        </p>
+    </section>
+
+    <section id="slide-4" class="slide text-center hidden">
+        <h2 class="font-jp text-4xl mb-6 text-indigo-100 border-b border-indigo-500 pb-4 inline-block diagram-element" style="animation-delay: 0.5s;">
+            月鏡 14日変容サイクル
+        </h2>
+        
+        <p class="text-2xl font-jp text-indigo-200 tracking-wide leading-relaxed mb-8 diagram-element" style="animation-delay: 1.0s;">
+            満月から新月へ──<br>これは 'あなたの湖に映る月' が欠けていく象徴です。
+        </p>
+
+        <div class="flex flex-col items-center justify-center max-w-5xl w-full">
+            <div class="flex justify-between w-full relative h-32">
+                <svg class="absolute w-full h-full top-0 left-0" viewBox="0 0 1000 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 80H950" stroke="#37477b" stroke-width="3" class="diagram-element" style="animation-delay: 1.5s;"/>
+                    
+                    <circle cx="50" cy="80" r="30" fill="#E0E7FF" class="diagram-element" style="animation-delay: 2.0s;"/>
+                    <path d="M50 80V120" stroke="#37477b" stroke-width="2" stroke-dasharray="4 4" class="diagram-element" style="animation-delay: 2.0s;"/>
+
+                    <path d="M367 80 A30 30 0 0 1 367 110 A30 30 0 0 0 367 50" fill="#E0E7FF" class="diagram-element" style="animation-delay: 2.5s;"/>
+                    <path d="M367 80V120" stroke="#37477b" stroke-width="2" stroke-dasharray="4 4" class="diagram-element" style="animation-delay: 2.5s;"/>
+
+                    <path d="M950 80 A30 30 0 0 1 950 110 A30 30 0 0 0 950 50" fill="#E0E7FF" class="diagram-element" style="transform: scaleX(0.1); transform-origin: 950px 80px; animation-delay: 3.0s;"/>
+                    <path d="M950 80V120" stroke="#37477b" stroke-width="2" stroke-dasharray="4 4" class="diagram-element" style="animation-delay: 3.0s;"/>
+
+                </svg>
+            </div>
+
+            <div class="flex justify-between w-full text-center mt-2 diagram-element" style="animation-delay: 3.5s;">
+                <div class="w-1/3">
+                    <p class="text-xl font-bold text-indigo-300">【Day 1-7】</p>
+                    <p class="font-jp text-lg mt-1 text-white">気づく / 深掘り</p>
+                </div>
+                <div class="w-1/3">
+                    <p class="text-xl font-bold text-indigo-300">【Day 8-14】</p>
+                    <p class="font-jp text-lg mt-1 text-white">書き換え / 定着</p>
+                </div>
+                <div class="w-1/3 text-right">
+                    <p class="text-xl font-bold text-indigo-300">【Day 14夜】</p>
+                    <p class="font-jp text-lg mt-1 text-white">**反転・還元**</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 font-jp text-center w-full diagram-element" style="animation-delay: 4.0s;">
+                 <p class="text-2xl text-indigo-300 tracking-wide leading-relaxed">
+                     心癖をそっと削り、14日で三日月へ。<br>このサイクルを二度めぐり、1つのテーマは源へ還ります。
+                 </p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="slide-5" class="slide text-center hidden relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20" style="background: radial-gradient(circle at 50% 100%, #E0E7FF 0%, transparent 40%);"></div>
+        
+        <h2 class="font-jp text-4xl mb-12 text-indigo-100 border-b border-indigo-500 pb-4 inline-block diagram-element z-10">
+            未来のあなたへの誘い
+        </h2>
+        
+        <p class="font-jp text-4xl text-indigo-200 tracking-wide diagram-element z-10" style="animation-delay: 1.0s;">
+            あなたの内なる湖に映るやさしい月へ、
+        </p>
+        
+        <p class="font-jp text-4xl text-white tracking-wide diagram-element z-10 mt-8" style="animation-delay: 2.0s;">
+            月の光をたどって、
+        </p>
+        
+        <p class="font-jp text-5xl text-indigo-300 tracking-wider mt-12 diagram-element z-10" style="animation-delay: 3.0s;">
+            一緒に歩いていきませんか？
+        </p>
+    </section>
+
+
+    <script>
+        // スライド切り替えのためのシンプルなJavaScript
+        const slides = ['slide-1', 'slide-2', 'slide-3', 'slide-4', 'slide-5']; 
+        let currentSlideIndex = 0;
+
+        function showSlide(index) {
+            slides.forEach((id, i) => {
+                const slide = document.getElementById(id);
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(currentSlideIndex);
+        });
+
+        // クリック、スペースキー、右矢印キーで次のスライドへ
+        document.addEventListener('click', nextSlide);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        function nextSlide() {
+            // スライドの最後で止まるように修正
+            if (currentSlideIndex < slides.length -1) {
+                currentSlideIndex = (currentSlideIndex + 1);
+                showSlide(currentSlideIndex);
+            } else {
+                 // 最後に到達したら、静止
+                 console.log("プレゼンテーションの最後に到達しました。");
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                 currentSlideIndex = (currentSlideIndex - 1);
+                 showSlide(currentSlideIndex);
+            }
+        }
+    </script>
+</body>
+</html>
